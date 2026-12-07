@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   Atom,
@@ -118,13 +117,7 @@ const CATEGORY_THEMES = {
 };
 
 const Skills = () => {
-  const [activeCategory, setActiveCategory] = useState("all");
   const shouldReduceMotion = useReducedMotion();
-
-  const filteredCategories =
-    activeCategory === "all"
-      ? skillsData
-      : skillsData.filter((item) => item.id === activeCategory);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -180,64 +173,18 @@ const Skills = () => {
           </p>
         </motion.div>
 
-        {/* Category Filter Tabs */}
-        <div
-          role="tablist"
-          aria-label="Filter skills by category"
-          className="mt-10 flex flex-wrap items-center justify-center gap-2.5"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeCategory === "all"}
-            onClick={() => setActiveCategory("all")}
-            className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-medium transition-all duration-200 sm:text-sm ${
-              activeCategory === "all"
-                ? "border-[#2563EB] bg-[#2563EB] text-white shadow-[0_0_20px_rgba(37,99,235,0.4)]"
-                : "border-white/10 bg-white/[0.03] text-[#C0C7D1] hover:border-[#2563EB]/40 hover:text-white"
-            }`}
-          >
-            All Skills
-          </button>
-
-          {skillsData.map((group) => {
-            const isActive = activeCategory === group.id;
-            return (
-              <button
-                key={group.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveCategory(group.id)}
-                className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-medium transition-all duration-200 sm:text-sm ${
-                  isActive
-                    ? "border-[#2563EB] bg-[#2563EB] text-white shadow-[0_0_20px_rgba(37,99,235,0.4)]"
-                    : "border-white/10 bg-white/[0.03] text-[#C0C7D1] hover:border-[#2563EB]/40 hover:text-white"
-                }`}
-              >
-                {group.category}
-              </button>
-            );
-          })}
-        </div>
-
         {/* Skills Bento Grid */}
         <motion.div
-          key={activeCategory}
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
           className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
-          {filteredCategories.map((group) => {
+          {skillsData.map((group) => {
             const theme = CATEGORY_THEMES[group.id] ?? CATEGORY_THEMES[1];
             const isExpanded =
-              activeCategory !== "all"
-                ? "md:col-span-2 lg:col-span-3"
-                : group.id === 1
-                  ? "md:col-span-2 lg:col-span-2"
-                  : "";
+              group.id === 1 ? "md:col-span-2 lg:col-span-2" : "";
             const isExploring = group.id === 5;
 
             return (
@@ -278,7 +225,7 @@ const Skills = () => {
                     {/* Skill Chips */}
                     <div
                       className={`mt-6 ${
-                        group.id === 1 || activeCategory !== "all"
+                        group.id === 1
                           ? "grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4"
                           : "flex flex-wrap gap-2.5"
                       }`}
