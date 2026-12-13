@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+
 import {
   Atom,
   Cloud,
@@ -41,7 +41,7 @@ function GithubIcon({ size = 16, className = "", ...props }) {
       className={className}
       {...props}
     >
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5 0-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
       <path d="M9 18c-4.51 2-5-2-7-2" />
     </svg>
   );
@@ -117,47 +117,13 @@ const CATEGORY_THEMES = {
 };
 
 const Skills = () => {
-  const shouldReduceMotion = useReducedMotion();
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.08,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.45, ease: "easeOut" },
-    },
-  };
-
   return (
     <section
       id="skills"
-      className="relative overflow-hidden bg-[#090B10] py-24 text-[#C0C7D1] md:py-28"
+      className="relative isolate overflow-hidden bg-[#090B10] py-18 text-[#C0C7D1] md:py-18"
     >
-      {/* Subtle ambient background glows */}
-      <div className="pointer-events-none absolute top-12 right-1/4 h-80 w-80 rounded-full bg-[#2563EB]/10 blur-[130px]" />
-      <div className="pointer-events-none absolute bottom-10 left-1/4 h-72 w-72 rounded-full bg-[#8B5CF6]/10 blur-[130px]" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-72 w-72 rounded-full bg-[#8B5CF6]/10 blur-[130px]" />
-
-
-      <div className="relative mx-auto max-w-7xl px-6 md:px-12">
-        {/* Section Header */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="mx-auto max-w-2xl text-center"
-        >
+      <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-12">
+        <div className="mx-auto max-w-2xl text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#2563EB]/30 bg-[#2563EB]/10 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-[#2563EB] uppercase">
             <span className="h-1.5 w-1.5 rounded-full bg-[#06B6D4]" />
             SKILLS &amp; STACK
@@ -171,42 +137,35 @@ const Skills = () => {
             Technologies, frameworks, and tools I use to design, build, and
             scale modern full-stack web applications.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Skills Bento Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {skillsData.map((group) => {
             const theme = CATEGORY_THEMES[group.id] ?? CATEGORY_THEMES[1];
+
             const isExpanded =
               group.id === 1 ? "md:col-span-2 lg:col-span-2" : "";
+
             const isExploring = group.id === 5;
 
             return (
-              <motion.div
+              <div
                 key={group.id}
-                variants={cardVariants}
                 className={`relative rounded-2xl bg-gradient-to-br p-[1px] ${theme.borderGradient} ${theme.borderGlow} ${isExpanded}`}
               >
                 <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[15px] bg-[#0C1018]/95 p-6 backdrop-blur-xl sm:p-7">
-                  {/* Top glowing border hairline */}
                   <div
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r ${theme.topLine}`}
                   />
 
                   <div className="relative z-10">
-                    {/* Card Header */}
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <h3 className="text-lg font-semibold text-white sm:text-xl">
                           {group.category}
                         </h3>
+
                         <p className="mt-1.5 text-sm leading-6 text-gray-400">
                           {group.description}
                         </p>
@@ -222,7 +181,6 @@ const Skills = () => {
                       </span>
                     </div>
 
-                    {/* Skill Chips */}
                     <div
                       className={`mt-6 ${
                         group.id === 1
@@ -232,6 +190,7 @@ const Skills = () => {
                     >
                       {group.skills.map((skill) => {
                         const IconComponent = ICON_MAP[skill.icon] ?? Code2;
+
                         return (
                           <div
                             key={skill.name}
@@ -241,17 +200,21 @@ const Skills = () => {
                               size={16}
                               className={`shrink-0 ${theme.iconColor}`}
                             />
-                            <span className="truncate">{skill.name}</span>
+
+                            <span className="truncate">
+                              {skill.name}
+                            </span>
                           </div>
                         );
                       })}
                     </div>
+
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

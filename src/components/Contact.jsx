@@ -104,10 +104,10 @@ const Contact = () => {
 
   const buildMailtoHref = () => {
     const subject = encodeURIComponent(
-      formData.subject.trim() || "Portfolio Inquiry"
+      formData.subject.trim() || "Portfolio Inquiry",
     );
     const body = encodeURIComponent(
-      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`
+      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`,
     );
     return `mailto:${contactData.email}?subject=${subject}&body=${body}`;
   };
@@ -135,44 +135,13 @@ const Contact = () => {
     }
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: "easeOut" },
-    },
-  };
-
   return (
     <section
       id="contact"
       className="relative overflow-hidden bg-[#090B10] pt-24 pb-12 text-[#C0C7D1] md:pt-28"
     >
-      {/* Subtle ambient background glows */}
-      <div className="pointer-events-none absolute top-12 left-1/4 h-80 w-80 rounded-full bg-[#2563EB]/10 blur-[130px]" />
-      <div className="pointer-events-none absolute right-1/4 bottom-20 h-80 w-80 rounded-full bg-[#06B6D4]/10 blur-[130px]" />
-      <div className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-[#8B5CF6]/10 blur-[130px]" />
-
       <div className="relative mx-auto max-w-7xl px-6 md:px-12">
-        {/* Section Header */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="mx-auto max-w-2xl text-center"
-        >
+        <div className="mx-auto max-w-2xl text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#2563EB]/30 bg-[#2563EB]/10 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-[#2563EB] uppercase">
             <span className="h-1.5 w-1.5 rounded-full bg-[#06B6D4]" />
             GET IN TOUCH
@@ -186,21 +155,10 @@ const Contact = () => {
             Have a project in mind, an opportunity to discuss, or just want to
             say hello? Reach out and I&apos;ll get back to you soon.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Main Content Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-10"
-        >
-          {/* LEFT COLUMN - Contact Info & Socials */}
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-col justify-between gap-6 lg:col-span-2"
-          >
+        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-10">
+          <div className="flex flex-col justify-between gap-6 lg:col-span-2">
             <div className="rounded-2xl bg-gradient-to-br from-[#2563EB]/60 via-[#06B6D4]/35 to-[#8B5CF6]/20 p-[1px] shadow-[0_0_24px_rgba(37,99,235,0.14)]">
               <div className="relative overflow-hidden rounded-[15px] bg-[#0C1018]/95 p-6 backdrop-blur-xl sm:p-7">
                 <div
@@ -222,7 +180,6 @@ const Contact = () => {
                 </p>
 
                 <div className="mt-6 space-y-4">
-                  {/* Email card with copy action */}
                   <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#090B10]/85 p-3.5 transition-colors hover:border-[#2563EB]/40">
                     <div className="flex min-w-0 items-center gap-3">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/15 text-[#60A5FA]">
@@ -261,7 +218,6 @@ const Contact = () => {
                     </button>
                   </div>
 
-                  {/* Location card */}
                   <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#090B10]/85 p-3.5">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#06B6D4]/30 bg-[#06B6D4]/15 text-[#22D3EE]">
                       <MapPin size={18} />
@@ -277,7 +233,6 @@ const Contact = () => {
                   </div>
                 </div>
 
-                {/* Social Links */}
                 <div className="mt-7 border-t border-white/10 pt-6">
                   <p className="text-xs font-semibold tracking-wider text-gray-400 uppercase">
                     Social Profiles
@@ -319,10 +274,9 @@ const Contact = () => {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* RIGHT COLUMN - Contact Form */}
-          <motion.div variants={itemVariants} className="lg:col-span-3">
+          <div className="lg:col-span-3">
             <div className="h-full rounded-2xl bg-gradient-to-br from-[#06B6D4]/60 via-[#2563EB]/45 to-[#8B5CF6]/25 p-[1px] shadow-[0_0_24px_rgba(6,182,212,0.14)]">
               <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[15px] bg-[#0C1018]/95 p-6 backdrop-blur-xl sm:p-8">
                 <div
@@ -350,7 +304,8 @@ const Contact = () => {
                     </h4>
                     <p className="mt-2 max-w-md text-sm leading-6 text-gray-400">
                       Your email client should open with your message prefilled.
-                      If it didn&apos;t open automatically, use the button below.
+                      If it didn&apos;t open automatically, use the button
+                      below.
                     </p>
                     <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                       <a
@@ -452,7 +407,10 @@ const Contact = () => {
                         className="w-full rounded-xl border border-white/10 bg-[#090B10]/90 px-4 py-3 text-sm text-white placeholder-gray-500 transition-colors focus:border-[#2563EB] focus:outline-none"
                       />
                       {errors.subject && (
-                        <p role="alert" className="mt-1.5 text-xs text-rose-400">
+                        <p
+                          role="alert"
+                          className="mt-1.5 text-xs text-rose-400"
+                        >
                           {errors.subject}
                         </p>
                       )}
@@ -476,7 +434,10 @@ const Contact = () => {
                         className="w-full resize-none rounded-xl border border-white/10 bg-[#090B10]/90 px-4 py-3 text-sm text-white placeholder-gray-500 transition-colors focus:border-[#2563EB] focus:outline-none"
                       />
                       {errors.message && (
-                        <p role="alert" className="mt-1.5 text-xs text-rose-400">
+                        <p
+                          role="alert"
+                          className="mt-1.5 text-xs text-rose-400"
+                        >
                           {errors.message}
                         </p>
                       )}
@@ -486,7 +447,9 @@ const Contact = () => {
                       <motion.button
                         type="submit"
                         whileHover={
-                          shouldReduceMotion ? undefined : { scale: 1.02, y: -1 }
+                          shouldReduceMotion
+                            ? undefined
+                            : { scale: 1.02, y: -1 }
                         }
                         whileTap={
                           shouldReduceMotion ? undefined : { scale: 0.98 }
@@ -501,10 +464,9 @@ const Contact = () => {
                 )}
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
-        {/* Footer Strip */}
         <footer className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-gray-500 sm:flex-row sm:text-sm">
           <p>
             &copy; {new Date().getFullYear()} Bidyasagar Sahu. Built with React

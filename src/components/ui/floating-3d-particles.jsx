@@ -2,10 +2,6 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils";
 
-// ---------------------------------------------------------------------------
-// Constants & Helpers
-// ---------------------------------------------------------------------------
-
 const MOBILE_BREAKPOINT = 768
 const SPREAD_FACTOR = 1.2
 const MAX_DPR = 2
@@ -28,9 +24,8 @@ function hexToRgba(hex, alpha) {
 
 function deriveProjection(depth) {
   const t = Math.max(0, Math.min(1, depth))
-  const fov = 800 - t * 600 // [800, 200]
-  const perspectiveDistance = 100 + t * 700 // [100, 800]
-  // depthRange stays below fov + pd - 1 to ensure positive denominator
+  const fov = 800 - t * 600
+  const perspectiveDistance = 100 + t * 700
   const depthRange = t * Math.min(400, fov + perspectiveDistance - 1)
   return { fov, perspectiveDistance, depthRange }
 }
@@ -57,10 +52,6 @@ function spawnParticle(width, height, size, opacity) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Component
-// ---------------------------------------------------------------------------
-
 export function Floating3DParticles({
   quantity = 400,
   color = "#8B5CF6",
@@ -81,8 +72,6 @@ export function Floating3DParticles({
     rafId: null,
   })
 
-  // Read fresh on every frame, so recolouring (e.g. a theme switch) does not
-  // tear down the effect and respawn the whole field.
   const colorRef = React.useRef(color)
   React.useEffect(() => {
     colorRef.current = color
@@ -105,14 +94,12 @@ export function Floating3DParticles({
 
     const { fov, perspectiveDistance, depthRange } = deriveProjection(depth)
 
-    // Reduced-motion media query (built-in a11y best practice)
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
     const syncReducedMotion = () => {
       s.reducedMotion = mq.matches
     }
     syncReducedMotion()
 
-    // Draw single particle
     const draw = (p) => {
       const r = Math.max(0, p.size * p.projectedScale)
       if (r <= 0) return
@@ -123,7 +110,6 @@ export function Floating3DParticles({
       ctx.fill()
     }
 
-    // Static frame for reduced motion
     const staticFrame = () => {
       ctx.clearRect(0, 0, width, height)
       const cx = width / 2
@@ -139,7 +125,6 @@ export function Floating3DParticles({
       }
     }
 
-    // Animation loop: continuous 3D field rotation and buoyant drift
     const tick = () => {
       if (!s.mounted) return
 
@@ -148,8 +133,6 @@ export function Floating3DParticles({
         return
       }
 
-      // Reduced motion: paint one static frame, then idle until something
-      // invalidates it (resize, or the motion preference being turned off).
       if (s.reducedMotion) {
         if (staticDirty) {
           staticDirty = false
@@ -167,12 +150,9 @@ export function Floating3DParticles({
       const cy = height / 2
 
       for (const p of particles) {
-        // Continuous organic rotation around the 3D central axis
         p.angle += p.angularSpeed
         p.y -= drift
 
-        // Respawn on the opposite edge, whichever one the particle left
-        // through, so a negative drift falls instead of draining the field
         if (p.y < -height) {
           p.y = height
           p.radius = Math.random() * Math.max(width, height) * SPREAD_FACTOR
@@ -181,7 +161,6 @@ export function Floating3DParticles({
           p.radius = Math.random() * Math.max(width, height) * SPREAD_FACTOR
         }
 
-        // 3D Perspective Projection
         const denom = Math.max(
           1,
           fov + perspectiveDistance + Math.sin(p.angle) * depthRange
@@ -193,14 +172,12 @@ export function Floating3DParticles({
         p.projectedScale = scale
       }
 
-      // Painter's algorithm: draw farthest particles first
       particles.sort((a, b) => a.projectedScale - b.projectedScale)
       for (const p of particles) draw(p)
 
       s.rafId = requestAnimationFrame(tick)
     }
 
-    // Resize handling with automatic mobile count scaling
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
       width = Math.max(1, Math.round(rect.width))
@@ -218,7 +195,6 @@ export function Floating3DParticles({
         spawnParticle(width, height, size, opacity)
       )
 
-      // Canvas was cleared by the width/height reassignment above.
       staticDirty = true
     }
 
@@ -226,7 +202,6 @@ export function Floating3DParticles({
       s.paused = document.hidden
     }
 
-    // ResizeObserver
     const ro =
       typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null
     if (ro) {
@@ -235,7 +210,6 @@ export function Floating3DParticles({
       window.addEventListener("resize", resize)
     }
 
-    // IntersectionObserver (built-in performance pause off-screen)
     if (typeof IntersectionObserver !== "undefined") {
       ioRef.current = new IntersectionObserver(
         ([entry]) => {

@@ -79,7 +79,6 @@ function ProjectPreview({ project, theme }) {
           className={`pointer-events-none absolute -top-10 -right-10 h-40 w-40 rounded-full blur-3xl ${theme.previewOrb}`}
         />
 
-        {/* Stylized browser chrome */}
         <div className="relative z-10 flex items-center justify-between rounded-xl border border-white/10 bg-[#090B10]/80 px-3.5 py-2 backdrop-blur-md">
           <div className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-white/25" />
@@ -92,7 +91,6 @@ function ProjectPreview({ project, theme }) {
           <Code2 size={13} className="shrink-0 text-gray-500" />
         </div>
 
-        {/* Center project highlight */}
         <div className="relative z-10 my-auto flex flex-col items-start gap-2 pt-4">
           <div className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white">
             <Layers size={14} className={theme.accentText} />
@@ -141,44 +139,21 @@ const Projects = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedProject]);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.08,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 22 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.45, ease: "easeOut" },
-    },
-  };
-
   return (
     <section
       id="projects"
       className="relative overflow-hidden bg-[#090B10] py-24 text-[#C0C7D1] md:py-28"
     >
-      {/* Subtle ambient background glows */}
-      <div className="pointer-events-none absolute top-16 left-1/4 h-80 w-80 rounded-full bg-[#2563EB]/10 blur-[130px]" />
-      <div className="pointer-events-none absolute top-1/2 right-1/4 h-80 w-80 rounded-full bg-[#06B6D4]/10 blur-[130px]" />
-      <div className="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-[#8B5CF6]/10 blur-[130px]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[#0C1018]"
+        style={{
+          clipPath: "polygon(20% 0, 100% 0, 100% 100%, 0 100%, 0 2%)",
+        }}
+      />
 
       <div className="relative mx-auto max-w-7xl px-6 md:px-12">
-        {/* Section Header */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="mx-auto max-w-2xl text-center"
-        >
+        <div className="mx-auto max-w-2xl text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#2563EB]/30 bg-[#2563EB]/10 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-[#2563EB] uppercase">
             <span className="h-1.5 w-1.5 rounded-full bg-[#06B6D4]" />
             SELECTED WORK
@@ -192,34 +167,24 @@ const Projects = () => {
             A collection of full-stack and frontend applications built with
             clean architecture, responsive interfaces, and practical user flows.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Projects Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2"
-        >
+        <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2">
           {projectsData.map((project, index) => {
             const theme = CARD_THEMES[index % CARD_THEMES.length];
 
             return (
               <motion.article
                 key={project.id}
-                variants={cardVariants}
                 whileHover={shouldReduceMotion ? undefined : { y: -4 }}
                 className={`group relative rounded-2xl bg-gradient-to-br p-[1px] ${theme.borderGradient} ${theme.borderGlow}`}
               >
                 <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[15px] bg-[#0C1018]/95 backdrop-blur-xl">
-                  {/* Top glowing hairline */}
                   <div
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r ${theme.topLine}`}
                   />
 
-                  {/* Preview Image / Fallback Mockup */}
                   <div
                     onClick={() => setSelectedProject({ project, theme })}
                     role="button"
@@ -235,13 +200,11 @@ const Projects = () => {
                   >
                     <ProjectPreview project={project} theme={theme} />
 
-                    {/* Subtle gradient overlay */}
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C1018]/90 via-transparent to-black/25"
                     />
 
-                    {/* Top badges */}
                     <div className="absolute top-3.5 right-3.5 left-3.5 z-10 flex items-center justify-between gap-2">
                       <span
                         className={`inline-flex items-center rounded-full border bg-[#090B10]/85 px-3 py-1 text-xs font-medium backdrop-blur-md ${theme.badge}`}
@@ -258,7 +221,6 @@ const Projects = () => {
                     </div>
                   </div>
 
-                  {/* Card Body */}
                   <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
                     <div>
                       <div className="flex items-start justify-between gap-4">
@@ -279,7 +241,6 @@ const Projects = () => {
                         {project.description}
                       </p>
 
-                      {/* Key Features */}
                       {project.features?.length > 0 && (
                         <ul className="mt-4 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                           {project.features.map((feature) => (
@@ -297,7 +258,6 @@ const Projects = () => {
                         </ul>
                       )}
 
-                      {/* Tech Stack */}
                       <div className="mt-5 flex flex-wrap gap-2">
                         {project.technologies.map((tech) => (
                           <span
@@ -310,7 +270,6 @@ const Projects = () => {
                       </div>
                     </div>
 
-                    {/* Action Links */}
                     <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
                       {project.live && (
                         <a
@@ -341,16 +300,9 @@ const Projects = () => {
               </motion.article>
             );
           })}
-        </motion.div>
+        </div>
 
-        {/* Bottom GitHub CTA */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="mt-12 flex justify-center"
-        >
+        <div className="mt-12 flex justify-center">
           <a
             href="https://github.com/Bidyasagar1435"
             target="_blank"
@@ -361,10 +313,9 @@ const Projects = () => {
             <span>Explore more repositories on GitHub</span>
             <ArrowUpRight size={16} />
           </a>
-        </motion.div>
+        </div>
       </div>
 
-      {/* Project Details Modal */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -381,13 +332,13 @@ const Projects = () => {
               initial={
                 shouldReduceMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.96, y: 12 }
+                  : { opacity: 0, scale: 0.96 }
               }
-              animate={{ opacity: 1, scale: 1, y: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
               exit={
                 shouldReduceMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.96, y: 12 }
+                  : { opacity: 0, scale: 0.96 }
               }
               transition={{ duration: 0.2, ease: "easeOut" }}
               onClick={(e) => e.stopPropagation()}
